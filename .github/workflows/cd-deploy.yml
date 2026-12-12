@@ -1,0 +1,25 @@
+name: ClientSphere Production Deploy
+
+on:
+  workflow_run:
+    workflows: ["ClientSphere CI Quality Gates"]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  trigger-deployments:
+    name: Trigger Render & Vercel Deploy Hooks
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Trigger Backend Deploy Hook (Render)
+        if: ${{ secrets.RENDER_BACKEND_DEPLOY_HOOK != '' }}
+        run: curl -fsS -X POST "${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}"
+
+      - name: Trigger Analytics Deploy Hook (Render)
+        if: ${{ secrets.RENDER_ANALYTICS_DEPLOY_HOOK != '' }}
+        run: curl -fsS -X POST "${{ secrets.RENDER_ANALYTICS_DEPLOY_HOOK }}"
+
+      - name: Trigger Frontend Deploy Hook (Vercel)
+        if: ${{ secrets.VERCEL_FRONTEND_DEPLOY_HOOK != '' }}
+        run: curl -fsS -X POST "${{ secrets.VERCEL_FRONTEND_DEPLOY_HOOK }}"
