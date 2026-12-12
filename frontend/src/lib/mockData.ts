@@ -1,0 +1,155 @@
+import { ActivityItem, Company, Contact, Lead, Opportunity } from "@/types/crm";
+
+export const initialLeads: Lead[] = [
+  {
+    id: "ld-101",
+    firstName: "Rohan",
+    lastName: "Deshmukh",
+    email: "rohan@nexalogic.in",
+    companyName: "NexaLogic Systems",
+    source: "Website Demo",
+    status: "QUALIFIED",
+    score: 88,
+    ownerName: "Arpita Gupta",
+  },
+  {
+    id: "ld-102",
+    firstName: "Sneha",
+    lastName: "Kulkarni",
+    email: "sneha@finbridge.co.in",
+    companyName: "FinBridge Capital",
+    source: "LinkedIn",
+    status: "CONTACTED",
+    score: 74,
+    ownerName: "Arpita Gupta",
+  },
+  {
+    id: "ld-103",
+    firstName: "Vikram",
+    lastName: "Nair",
+    email: "vikram@cloudpulse.io",
+    companyName: "CloudPulse Tech",
+    source: "Inbound Webinar",
+    status: "NEW",
+    score: 62,
+    ownerName: "Kabir Verma",
+  },
+];
+
+export const initialContacts: Contact[] = [
+  {
+    id: "ct-201",
+    firstName: "Rohan",
+    lastName: "Deshmukh",
+    email: "rohan@nexalogic.in",
+    phone: "+91 98220 11402",
+    jobTitle: "VP Engineering",
+    companies: ["NexaLogic Systems", "NexaCloud Labs"],
+  },
+  {
+    id: "ct-202",
+    firstName: "Meera",
+    lastName: "Joshi",
+    email: "meera@finbridge.co.in",
+    phone: "+91 98230 77810",
+    jobTitle: "Head of Operations",
+    companies: ["FinBridge Capital"],
+  },
+];
+
+export const initialCompanies: Company[] = [
+  {
+    id: "co-301",
+    name: "NexaLogic Systems",
+    domain: "nexalogic.in",
+    industry: "Enterprise SaaS",
+    size: "201-500",
+    annualRevenue: 45000000,
+    activeDeals: 2,
+  },
+  {
+    id: "co-302",
+    name: "FinBridge Capital",
+    domain: "finbridge.co.in",
+    industry: "FinTech",
+    size: "51-200",
+    annualRevenue: 28000000,
+    activeDeals: 1,
+  },
+];
+
+export const initialOpportunities: Opportunity[] = [
+  {
+    id: "op-401",
+    title: "Enterprise CRM Rollout (120 Seats)",
+    companyName: "NexaLogic Systems",
+    amount: 1850000,
+    stage: "NEGOTIATION",
+    probability: 75,
+    ownerName: "Arpita Gupta",
+    expectedClose: "2026-12-28",
+  },
+  {
+    id: "op-402",
+    title: "Sales Automation & API Sync",
+    companyName: "FinBridge Capital",
+    amount: 920000,
+    stage: "PROPOSAL",
+    probability: 50,
+    ownerName: "Arpita Gupta",
+    expectedClose: "2027-01-12",
+  },
+  {
+    id: "op-403",
+    title: "Support Desk Integration",
+    companyName: "CloudPulse Tech",
+    amount: 540000,
+    stage: "QUALIFICATION",
+    probability: 30,
+    ownerName: "Kabir Verma",
+    expectedClose: "2027-01-25",
+  },
+  {
+    id: "op-404",
+    title: "Annual Analytics Add-on",
+    companyName: "NexaLogic Systems",
+    amount: 420000,
+    stage: "CLOSED_WON",
+    probability: 100,
+    ownerName: "Arpita Gupta",
+    expectedClose: "2026-12-05",
+  },
+];
+
+export const initialActivities: ActivityItem[] = [
+  {
+    id: "ac-501",
+    type: "MEETING",
+    subject: "Security & SSO Architecture Review",
+    notes: "Client approved PostgreSQL RBAC model; awaiting legal MSA redlines.",
+    actor: "Arpita Gupta",
+    entityLabel: "Enterprise CRM Rollout (120 Seats)",
+    timestamp: "2 hours ago",
+    completed: true,
+  },
+  {
+    id: "ac-502",
+    type: "EMAIL",
+    subject: "Revised Commercial Proposal Sent",
+    notes: "Shared 12-month billing tier with 8% volume discount.",
+    actor: "Arpita Gupta",
+    entityLabel: "Sales Automation & API Sync",
+    timestamp: "Yesterday",
+    completed: true,
+  },
+  {
+    id: "ac-503",
+    type: "TASK",
+    subject: "Follow up on procurement sign-off",
+    notes: "Call Rohan before 4 PM IST.",
+    actor: "Arpita Gupta",
+    entityLabel: "NexaLogic Systems",
+    timestamp: "Due Tomorrow",
+    completed: false,
+  },
+];
