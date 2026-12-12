@@ -13,17 +13,21 @@ import aiRouter from "./routes/ai.js";
 import workflowsRouter from "./routes/workflows.js";
 import integrationsRouter from "./routes/integrations.js";
 import governanceRouter from "./routes/governance.js";
+import observabilityRouter from "./routes/observability.js";
 import { authenticate } from "./middleware/auth.js";
 import { cacheResponse, clearCacheOnMutation } from "./middleware/cacheMiddleware.js";
 import { aiRateLimiter, apiGeneralLimiter } from "./middleware/rateLimiter.js";
+import { requestObservability } from "./middleware/observability.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { cacheMode } from "./config/redisClient.js";
 
 const app = express();
 
-app.use(helmet());
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
 app.use(express.json());
+app.use(requestObservability);
+
 if (process.env.NODE_ENV !== "test") {
   app.use(morgan("dev"));
 }
@@ -38,6 +42,7 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api", apiGeneralLimiter);
+app.use("/api/observability", observabilityRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/leads", authenticate, clearCacheOnMutation("cache:leads"), cacheResponse("cache:leads", 30), leadsRouter);
 app.use("/api/contacts", authenticate, contactsRouter);
