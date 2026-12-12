@@ -1,6 +1,63 @@
 import { v4 as uuidv4 } from "uuid";
+import bcrypt from "bcryptjs";
+
+const defaultPasswordHash = bcrypt.hashSync("Password@123", 8);
 
 const createInitialState = () => ({
+  teams: [
+    { id: "team-west", name: "West Enterprise Sales" },
+    { id: "team-south", name: "South Mid-Market Sales" },
+  ],
+  users: [
+    {
+      id: "usr-admin",
+      name: "System Admin",
+      email: "admin@clientsphere.io",
+      passwordHash: defaultPasswordHash,
+      role: "ADMIN",
+      teamId: "team-west",
+    },
+    {
+      id: "usr-mgr-west",
+      name: "Ananya Rao",
+      email: "manager.west@clientsphere.io",
+      passwordHash: defaultPasswordHash,
+      role: "SALES_MANAGER",
+      teamId: "team-west",
+    },
+    {
+      id: "usr-1",
+      name: "Arpita Gupta",
+      email: "arpita@clientsphere.io",
+      passwordHash: defaultPasswordHash,
+      role: "SALES_REP",
+      teamId: "team-west",
+    },
+    {
+      id: "usr-2",
+      name: "Kabir Verma",
+      email: "kabir@clientsphere.io",
+      passwordHash: defaultPasswordHash,
+      role: "SALES_REP",
+      teamId: "team-south",
+    },
+    {
+      id: "usr-mkt",
+      name: "Neha Sharma",
+      email: "marketing@clientsphere.io",
+      passwordHash: defaultPasswordHash,
+      role: "MARKETING_USER",
+      teamId: "team-west",
+    },
+    {
+      id: "usr-sup",
+      name: "Rahul Joshi",
+      email: "support@clientsphere.io",
+      passwordHash: defaultPasswordHash,
+      role: "SUPPORT_USER",
+      teamId: "team-west",
+    },
+  ],
   companies: [
     {
       id: "co-301",
@@ -45,6 +102,7 @@ const createInitialState = () => ({
       status: "QUALIFIED",
       score: 85,
       ownerId: "usr-1",
+      teamId: "team-west",
       convertedAt: null,
       convertedEntities: null,
       createdAt: new Date("2026-12-01T09:00:00Z").toISOString(),
@@ -60,6 +118,7 @@ const createInitialState = () => ({
       status: "NEW",
       score: 64,
       ownerId: "usr-2",
+      teamId: "team-south",
       convertedAt: null,
       convertedEntities: null,
       createdAt: new Date("2026-12-05T11:30:00Z").toISOString(),
@@ -76,8 +135,23 @@ const createInitialState = () => ({
       companyIds: ["co-301"],
       contactIds: ["ct-201"],
       ownerId: "usr-1",
+      teamId: "team-west",
       expectedClose: "2026-12-28",
       createdAt: new Date("2026-11-15T14:00:00Z").toISOString(),
+    },
+    {
+      id: "op-402",
+      title: "South Region Cloud Migration",
+      amount: 950000,
+      currency: "INR",
+      stage: "PROPOSAL",
+      probability: 55,
+      companyIds: ["co-302"],
+      contactIds: ["ct-201"],
+      ownerId: "usr-2",
+      teamId: "team-south",
+      expectedClose: "2027-01-15",
+      createdAt: new Date("2026-11-20T14:00:00Z").toISOString(),
     },
   ],
   activities: [
@@ -101,6 +175,8 @@ export const store = createInitialState();
 
 export function resetStore() {
   const fresh = createInitialState();
+  store.teams = fresh.teams;
+  store.users = fresh.users;
   store.companies = fresh.companies;
   store.contacts = fresh.contacts;
   store.leads = fresh.leads;
@@ -109,12 +185,13 @@ export function resetStore() {
   store.auditLogs = fresh.auditLogs;
 }
 
-export function logAudit({ entityType, entityId, action, metadata = {} }) {
+export function logAudit({ entityType, entityId, action, actorId = null, metadata = {} }) {
   store.auditLogs.push({
     id: uuidv4(),
     entityType,
     entityId,
     action,
+    actorId,
     metadata,
     createdAt: new Date().toISOString(),
   });

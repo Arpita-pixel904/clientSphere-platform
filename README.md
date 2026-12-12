@@ -10,6 +10,7 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 
 - [x] **Assessment 01 — CRM Domain Model & Core UI:** PostgreSQL/Prisma schema with many-to-many relationships (`Lead`, `Contact`, `Company`, `Opportunity`, `Activity`, `AuditLog`), Next.js CRM views, Pipeline Kanban board, Activity Timeline, and grounded AI CRM Assistant drawer.
 - [x] **Assessment 02 — CRM Backend APIs & LLM Orchestration:** Modular Express REST APIs with Zod validation, idempotent lead-to-deal conversion (`POST /api/leads/:id/convert`), audit logging, grounded LLM copilot with deterministic fallback, and Jest + Supertest test suite.
+- [x] **Assessment 03 — Authentication, RBAC & Team-Level Permissions:** JWT auth (`/api/auth/register`, `/api/auth/login`, `/api/auth/me`), bcrypt password hashing, 5-tier RBAC (`ADMIN`, `SALES_MANAGER`, `SALES_REP`, `MARKETING_USER`, `SUPPORT_USER`), team/owner record isolation, and RBAC test suite.
 
 ---
 
@@ -18,6 +19,6 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 ```text
 clientsphere-platform/
 ├── frontend/                 # Next.js 14 App Router UI (TypeScript + Tailwind CSS)
-├── backend/                  # Express REST APIs, Prisma Schema, AI Orchestrator & Jest Tests
+├── backend/                  # Express REST APIs, JWT/RBAC Middleware, Prisma Schema & Tests
 ├── docs/                     # Assessment-specific design & architecture notes
 └── README.md

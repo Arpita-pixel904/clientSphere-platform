@@ -2,8 +2,20 @@ import request from "supertest";
 import app from "../app.js";
 import { resetStore } from "../store/crmStore.js";
 
-beforeEach(() => {
+let adminToken;
+let southRepToken;
+
+beforeEach(async () => {
   resetStore();
+  const adminLogin = await request(app)
+    .post("/api/auth/login")
+    .send({ email: "admin@clientsphere.io", password: "Password@123" });
+  adminToken = adminLogin.body.token;
+
+  const kabirLogin = await request(app)
+    .post("/api/auth/login")
+    .send({ email: "kabir@clientsphere.io", password: "Password@123" });
+  southRepToken = kabirLogin.body.token;
 });
 
 describe("ClientSphere CRM Backend APIs", () => {
@@ -14,16 +26,22 @@ describe("ClientSphere CRM Backend APIs", () => {
   });
 
   test("POST /api/leads creates a validated lead and rejects invalid payloads", async () => {
-    const badRes = await request(app).post("/api/leads").send({ firstName: "Aarav" });
+    const badRes = await request(app)
+      .post("/api/leads")
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send({ firstName: "Aarav" });
     expect(badRes.statusCode).toBe(400);
 
-    const goodRes = await request(app).post("/api/leads").send({
-      firstName: "Aarav",
-      lastName: "Mehta",
-      email: "aarav@vervecloud.in",
-      companyName: "VerveCloud",
-      score: 82,
-    });
+    const goodRes = await request(app)
+      .post("/api/leads")
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send({
+        firstName: "Aarav",
+        lastName: "Mehta",
+        email: "aarav@vervecloud.in",
+        companyName: "VerveCloud",
+        score: 82,
+      });
     expect(goodRes.statusCode).toBe(201);
     expect(goodRes.body.data.email).toBe("aarav@vervecloud.in");
   });
@@ -31,14 +49,17 @@ describe("ClientSphere CRM Backend APIs", () => {
   test("POST /api/leads/:id/convert atomically creates company, contact, opportunity and is idempotent", async () => {
     const firstCall = await request(app)
       .post("/api/leads/ld-102/convert")
+      .set("Authorization", `Bearer ${southRepToken}`)
       .send({ opportunityTitle: "CloudPulse Annual License", amount: 750000 });
 
     expect(firstCall.statusCode).toBe(201);
     expect(firstCall.body.idempotent).toBe(false);
     expect(firstCall.body.data.opportunity.amount).toBe(750000);
 
-    // Second call on already converted lead must remain idempotent
-    const secondCall = await request(app).post("/api/leads/ld-102/convert").send({});
+    const secondCall = await request(app)
+      .post("/api/leads/ld-102/convert")
+      .set("Authorization", `Bearer ${southRepToken}`)
+      .send({});
     expect(secondCall.statusCode).toBe(200);
     expect(secondCall.body.idempotent).toBe(true);
   });
@@ -46,6 +67,7 @@ describe("ClientSphere CRM Backend APIs", () => {
   test("PATCH /api/opportunities/:id transitions deal stage and sets 100% probability on CLOSED_WON", async () => {
     const res = await request(app)
       .patch("/api/opportunities/op-401")
+      .set("Authorization", `Bearer ${adminToken}`)
       .send({ stage: "CLOSED_WON" });
 
     expect(res.statusCode).toBe(200);
@@ -54,11 +76,14 @@ describe("ClientSphere CRM Backend APIs", () => {
   });
 
   test("POST /api/ai/copilot returns grounded response with deterministic fallback", async () => {
-    const res = await request(app).post("/api/ai/copilot").send({
-      prompt: "Summarize deal risks",
-      entityType: "OPPORTUNITY",
-      entityId: "op-401",
-    });
+    const res = await request(app)
+      .post("/api/ai/copilot")
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send({
+        prompt: "Summarize deal risks",
+        entityType: "OPPORTUNITY",
+        entityId: "op-401",
+      });
 
     expect(res.statusCode).toBe(200);
     expect(res.body.data.mode).toBe("deterministic-fallback");
