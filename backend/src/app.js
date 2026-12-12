@@ -11,6 +11,7 @@ import opportunitiesRouter from "./routes/opportunities.js";
 import activitiesRouter from "./routes/activities.js";
 import aiRouter from "./routes/ai.js";
 import workflowsRouter from "./routes/workflows.js";
+import integrationsRouter from "./routes/integrations.js";
 import { authenticate } from "./middleware/auth.js";
 import { cacheResponse, clearCacheOnMutation } from "./middleware/cacheMiddleware.js";
 import { aiRateLimiter, apiGeneralLimiter } from "./middleware/rateLimiter.js";
@@ -50,6 +51,7 @@ app.use(
 app.use("/api/activities", authenticate, activitiesRouter);
 app.use("/api/ai", authenticate, aiRateLimiter, aiRouter);
 app.use("/api/workflows", authenticate, workflowsRouter);
+app.use("/api/integrations", integrationsRouter);
 
 app.use(errorHandler);
 
