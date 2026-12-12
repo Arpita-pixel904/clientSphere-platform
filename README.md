@@ -17,6 +17,7 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 - [x] **Assessment 07 — Asynchronous Background Workers & Webhook Integrations:** Background job queue with retry & Dead-Letter Queue (DLQ), bulk email campaign dispatcher, and HMAC-SHA256 signed outbound/inbound webhooks with replay protection.
 - [x] **Assessment 08 — Full-Stack Frontend Integration:** Next.js AuthContext with role switcher, live integration with Express REST APIs & FastAPI Analytics service, `/analytics` forecasting dashboard, and `/workflows` campaign console.
 - [x] **Assessment 09 — RAG Knowledge Base, Deal Risk Scoring & AI Agentic Tool-Calling:** Playbook RAG retrieval with citations, explainable deal risk scoring (`GET /api/ai/deals/:id/risk`), and human-in-the-loop agentic tool execution (`POST /api/ai/agent`).
+- [x] **Assessment 10 — Data Import/Export, Deduplication & Audit Governance:** Bulk CSV/JSON lead import with deduplication strategies (`SKIP`/`MERGE`), primary-secondary contact merging, RBAC-scoped CSV/JSON exports, and audit log filtering.
 
 ---
 
@@ -25,7 +26,7 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 ```text
 clientsphere-platform/
 ├── frontend/                 # Next.js 14 App Router UI (TypeScript + Tailwind CSS)
-├── backend/                  # Express REST APIs, RBAC, Workflows, Redis, Workers, RAG AI & Tests
+├── backend/                  # Express REST APIs, RBAC, Workflows, Redis, Workers, RAG AI, Governance & Tests
 ├── analytics-service/        # Python FastAPI Pipeline Analytics, Forecasting & Pytest Suite
 ├── docs/                     # Assessment-specific design & architecture notes
 └── README.md
