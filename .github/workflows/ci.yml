@@ -20,6 +20,8 @@ jobs:
           node-version: "20"
       - run: npm install
       - run: npx prisma validate
+        env:
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/clientsphere?schema=public"
       - run: npm test
         env:
           NODE_ENV: test
