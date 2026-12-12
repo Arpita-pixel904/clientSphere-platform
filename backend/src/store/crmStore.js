@@ -168,6 +168,48 @@ const createInitialState = () => ({
       createdAt: new Date("2026-12-10T16:00:00Z").toISOString(),
     },
   ],
+  workflowRules: [
+    {
+      id: "wf-101",
+      name: "High-Score Inbound Lead Fast-Track",
+      triggerEvent: "LEAD_CREATED",
+      active: true,
+      conditions: [{ field: "score", operator: "GTE", value: 80 }],
+      actions: [
+        {
+          type: "CREATE_TASK",
+          subject: "Priority Discovery Call (High-Intent Lead)",
+          notes: "Auto-created by workflow: Lead score >= 80.",
+        },
+        {
+          type: "SEND_NOTIFICATION",
+          recipientId: "usr-mgr-west",
+          message: "High-score lead captured and queued for immediate follow-up.",
+        },
+      ],
+      createdAt: new Date("2026-12-01T08:00:00Z").toISOString(),
+    },
+    {
+      id: "wf-102",
+      name: "Enterprise Deal Negotiation Alert",
+      triggerEvent: "DEAL_STAGE_CHANGED",
+      active: true,
+      conditions: [
+        { field: "stage", operator: "EQ", value: "NEGOTIATION" },
+        { field: "amount", operator: "GTE", value: 1000000 },
+      ],
+      actions: [
+        {
+          type: "CREATE_TASK",
+          subject: "Prepare Legal MSA & Security Packet",
+          notes: "Auto-triggered for deals >= ₹10L entering Negotiation.",
+        },
+      ],
+      createdAt: new Date("2026-12-01T08:15:00Z").toISOString(),
+    },
+  ],
+  workflowExecutions: [],
+  notifications: [],
   auditLogs: [],
 });
 
@@ -182,6 +224,9 @@ export function resetStore() {
   store.leads = fresh.leads;
   store.opportunities = fresh.opportunities;
   store.activities = fresh.activities;
+  store.workflowRules = fresh.workflowRules;
+  store.workflowExecutions = fresh.workflowExecutions;
+  store.notifications = fresh.notifications;
   store.auditLogs = fresh.auditLogs;
 }
 

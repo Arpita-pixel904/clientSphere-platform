@@ -3,6 +3,7 @@ import { v4 as uuidv4 } from "uuid";
 import { store, logAudit } from "../store/crmStore.js";
 import { leadConvertSchema, leadCreateSchema, leadUpdateSchema } from "../validators/crmSchemas.js";
 import { canAccessRecord, filterRecordsByScope, requireRole } from "../middleware/auth.js";
+import { dispatchWorkflowEvent } from "../services/workflowEngine.js";
 
 const router = Router();
 
@@ -10,9 +11,7 @@ router.get("/", (req, res) => {
   const { status, search, page = "1", limit = "10" } = req.query;
   let items = filterRecordsByScope(req.user, [...store.leads]);
 
-  if (status) {
-    items = items.filter((l) => l.status === status);
-  }
+  if (status) items = items.filter((l) => l.status === status);
   if (search) {
     const q = String(search).toLowerCase();
     items = items.filter(
@@ -51,7 +50,15 @@ router.post(
       };
       store.leads.unshift(newLead);
       logAudit({ entityType: "LEAD", entityId: newLead.id, action: "CREATED", actorId: req.user.id });
-      res.status(201).json({ data: newLead });
+
+      const triggeredWorkflows = dispatchWorkflowEvent({
+        eventType: "LEAD_CREATED",
+        entity: newLead,
+        actorId: req.user.id,
+        eventKey: `lead-created:${newLead.id}`,
+      });
+
+      res.status(201).json({ data: newLead, triggeredWorkflows });
     } catch (err) {
       next(err);
     }
@@ -70,6 +77,7 @@ router.patch(
         return res.status(403).json({ error: "Forbidden: Lead outside your ownership or team scope" });
       }
 
+      const prevStatus = store.leads[idx].status;
       const updates = leadUpdateSchema.parse(req.body);
       store.leads[idx] = { ...store.leads[idx], ...updates };
       logAudit({
@@ -79,6 +87,15 @@ router.patch(
         actorId: req.user.id,
         metadata: updates,
       });
+
+      if (prevStatus !== "QUALIFIED" && store.leads[idx].status === "QUALIFIED") {
+        dispatchWorkflowEvent({
+          eventType: "LEAD_QUALIFIED",
+          entity: store.leads[idx],
+          actorId: req.user.id,
+        });
+      }
+
       res.json({ data: store.leads[idx] });
     } catch (err) {
       next(err);

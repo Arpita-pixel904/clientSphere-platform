@@ -3,15 +3,14 @@ import { v4 as uuidv4 } from "uuid";
 import { store, logAudit } from "../store/crmStore.js";
 import { opportunityCreateSchema, opportunityUpdateSchema } from "../validators/crmSchemas.js";
 import { canAccessRecord, filterRecordsByScope, requireRole } from "../middleware/auth.js";
+import { dispatchWorkflowEvent } from "../services/workflowEngine.js";
 
 const router = Router();
 
 router.get("/", (req, res) => {
   const { stage } = req.query;
   let deals = filterRecordsByScope(req.user, [...store.opportunities]);
-  if (stage) {
-    deals = deals.filter((d) => d.stage === stage);
-  }
+  if (stage) deals = deals.filter((d) => d.stage === stage);
   res.json({ data: deals, meta: { total: deals.length } });
 });
 
@@ -44,10 +43,12 @@ router.patch("/:id", requireRole("ADMIN", "SALES_MANAGER", "SALES_REP"), (req, r
         .json({ error: "Forbidden: Opportunity outside your ownership or team scope" });
     }
 
+    const prevStage = store.opportunities[idx].stage;
     const updates = opportunityUpdateSchema.parse(req.body);
     if (updates.stage === "CLOSED_WON" && updates.probability === undefined) {
       updates.probability = 100;
     }
+
     store.opportunities[idx] = { ...store.opportunities[idx], ...updates };
     logAudit({
       entityType: "OPPORTUNITY",
@@ -56,7 +57,27 @@ router.patch("/:id", requireRole("ADMIN", "SALES_MANAGER", "SALES_REP"), (req, r
       actorId: req.user.id,
       metadata: updates,
     });
-    res.json({ data: store.opportunities[idx] });
+
+    let triggeredWorkflows = [];
+    if (updates.stage && updates.stage !== prevStage) {
+      triggeredWorkflows = dispatchWorkflowEvent({
+        eventType: "DEAL_STAGE_CHANGED",
+        entity: store.opportunities[idx],
+        actorId: req.user.id,
+      });
+
+      if (updates.stage === "CLOSED_WON") {
+        triggeredWorkflows.push(
+          ...dispatchWorkflowEvent({
+            eventType: "DEAL_WON",
+            entity: store.opportunities[idx],
+            actorId: req.user.id,
+          })
+        );
+      }
+    }
+
+    res.json({ data: store.opportunities[idx], triggeredWorkflows });
   } catch (err) {
     next(err);
   }

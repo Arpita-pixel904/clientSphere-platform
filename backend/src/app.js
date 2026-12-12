@@ -10,6 +10,7 @@ import companiesRouter from "./routes/companies.js";
 import opportunitiesRouter from "./routes/opportunities.js";
 import activitiesRouter from "./routes/activities.js";
 import aiRouter from "./routes/ai.js";
+import workflowsRouter from "./routes/workflows.js";
 import { authenticate } from "./middleware/auth.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
@@ -33,6 +34,7 @@ app.use("/api/companies", authenticate, companiesRouter);
 app.use("/api/opportunities", authenticate, opportunitiesRouter);
 app.use("/api/activities", authenticate, activitiesRouter);
 app.use("/api/ai", authenticate, aiRouter);
+app.use("/api/workflows", authenticate, workflowsRouter);
 
 app.use(errorHandler);
 
