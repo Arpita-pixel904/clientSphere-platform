@@ -19,6 +19,7 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 - [x] **Assessment 09 — RAG Knowledge Base, Deal Risk Scoring & AI Agentic Tool-Calling:** Playbook RAG retrieval with citations, explainable deal risk scoring (`GET /api/ai/deals/:id/risk`), and human-in-the-loop agentic tool execution (`POST /api/ai/agent`).
 - [x] **Assessment 10 — Data Import/Export, Deduplication & Audit Governance:** Bulk CSV/JSON lead import with deduplication strategies (`SKIP`/`MERGE`), primary-secondary contact merging, RBAC-scoped CSV/JSON exports, and audit log filtering.
 - [x] **Assessment 11 — OpenAPI / Swagger Docs, Correlation IDs & Observability:** `X-Request-Id` correlation middleware, operational latency/status metrics (`/api/observability/metrics`), subsystem readiness probe (`/ready`), and interactive Swagger UI (`/api/observability/docs`).
+- [x] **Assessment 12 — Docker Multi-Service Containerization:** Multi-stage Dockerfiles for Frontend, Backend, and FastAPI Analytics plus 5-service `docker-compose.yml` with PostgreSQL 16, Redis 7, and healthcheck dependency ordering.
 
 ---
 
@@ -26,8 +27,9 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 
 ```text
 clientsphere-platform/
-├── frontend/                 # Next.js 14 App Router UI (TypeScript + Tailwind CSS)
-├── backend/                  # Express REST APIs, RBAC, Workflows, Redis, Workers, AI, Governance & Swagger
-├── analytics-service/        # Python FastAPI Pipeline Analytics, Forecasting & Pytest Suite
+├── frontend/                 # Next.js 14 App Router UI + Multi-stage Dockerfile
+├── backend/                  # Express REST APIs, RBAC, Workflows, Redis, Workers, AI & Dockerfile
+├── analytics-service/        # Python FastAPI Pipeline Analytics, Forecasting & Dockerfile
 ├── docs/                     # Assessment-specific design & architecture notes
+├── docker-compose.yml        # Full 5-service production container stack
 └── README.md
