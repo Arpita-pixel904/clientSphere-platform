@@ -10,16 +10,32 @@ jobs:
   trigger-deployments:
     name: Trigger Render & Vercel Deploy Hooks
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: github.event.workflow_run.conclusion == 'success'
+    env:
+      RENDER_BACKEND_HOOK: ${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}
+      RENDER_ANALYTICS_HOOK: ${{ secrets.RENDER_ANALYTICS_DEPLOY_HOOK }}
+      VERCEL_FRONTEND_HOOK: ${{ secrets.VERCEL_FRONTEND_DEPLOY_HOOK }}
     steps:
       - name: Trigger Backend Deploy Hook (Render)
-        if: ${{ secrets.RENDER_BACKEND_DEPLOY_HOOK != '' }}
-        run: curl -fsS -X POST "${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}"
+        run: |
+          if [ -n "$RENDER_BACKEND_HOOK" ]; then
+            curl -fsS -X POST "$RENDER_BACKEND_HOOK"
+          else
+            echo "Render backend hook not set; skipping."
+          fi
 
       - name: Trigger Analytics Deploy Hook (Render)
-        if: ${{ secrets.RENDER_ANALYTICS_DEPLOY_HOOK != '' }}
-        run: curl -fsS -X POST "${{ secrets.RENDER_ANALYTICS_DEPLOY_HOOK }}"
+        run: |
+          if [ -n "$RENDER_ANALYTICS_HOOK" ]; then
+            curl -fsS -X POST "$RENDER_ANALYTICS_HOOK"
+          else
+            echo "Render analytics hook not set; skipping."
+          fi
 
       - name: Trigger Frontend Deploy Hook (Vercel)
-        if: ${{ secrets.VERCEL_FRONTEND_DEPLOY_HOOK != '' }}
-        run: curl -fsS -X POST "${{ secrets.VERCEL_FRONTEND_DEPLOY_HOOK }}"
+        run: |
+          if [ -n "$VERCEL_FRONTEND_HOOK" ]; then
+            curl -fsS -X POST "$VERCEL_FRONTEND_HOOK"
+          else
+            echo "Vercel frontend hook not set; skipping."
+          fi
