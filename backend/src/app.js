@@ -23,8 +23,17 @@ import { cacheMode } from "./config/redisClient.js";
 
 const app = express();
 
+const allowedOrigins = process.env.ALLOWED_ORIGINS
+  ? process.env.ALLOWED_ORIGINS.split(",").map((o) => o.trim())
+  : "*";
+
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors());
+app.use(
+  cors({
+    origin: allowedOrigins === "*" ? "*" : allowedOrigins,
+    credentials: true,
+  })
+);
 app.use(express.json());
 app.use(requestObservability);
 

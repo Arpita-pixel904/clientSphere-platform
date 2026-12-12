@@ -21,6 +21,7 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 - [x] **Assessment 11 — OpenAPI / Swagger Docs, Correlation IDs & Observability:** `X-Request-Id` correlation middleware, operational latency/status metrics (`/api/observability/metrics`), subsystem readiness probe (`/ready`), and interactive Swagger UI (`/api/observability/docs`).
 - [x] **Assessment 12 — Docker Multi-Service Containerization:** Multi-stage Dockerfiles for Frontend, Backend, and FastAPI Analytics plus 5-service `docker-compose.yml` with PostgreSQL 16, Redis 7, and healthcheck dependency ordering.
 - [x] **Assessment 13 — CI/CD Pipeline & Automated Quality Gates:** GitHub Actions CI matrix (Jest, Pytest, Next.js build, Docker Compose validation), post-CI CD webhook workflow, and cross-service smoke test script.
+- [x] **Assessment 14 — Production Cloud Deployment Configs:** Render Blueprint (`render.yaml`) for Express & FastAPI services, Vercel production config (`frontend/vercel.json`), and configurable `ALLOWED_ORIGINS` CORS hardening.
 
 ---
 
@@ -29,10 +30,11 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 ```text
 clientsphere-platform/
 ├── .github/workflows/        # GitHub Actions CI & CD pipelines
-├── frontend/                 # Next.js 14 App Router UI + Multi-stage Dockerfile
+├── frontend/                 # Next.js 14 App Router UI + Dockerfile + vercel.json
 ├── backend/                  # Express REST APIs, RBAC, Workflows, Redis, Workers, AI & Dockerfile
 ├── analytics-service/        # Python FastAPI Pipeline Analytics, Forecasting & Dockerfile
 ├── infra/                    # Cross-service smoke test & deployment configs
 ├── docs/                     # Assessment-specific design & architecture notes
 ├── docker-compose.yml        # Full 5-service production container stack
+├── render.yaml               # Render Blueprint for Backend & Analytics deployment
 └── README.md
