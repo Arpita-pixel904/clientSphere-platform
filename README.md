@@ -16,6 +16,7 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 - [x] **Assessment 06 — Redis Caching, Token Denylist & Rate Limiting:** Redis cache-aside middleware with automatic invalidation and in-memory TTL fallback, JWT logout denylist (`POST /api/auth/logout`), and tiered rate limiters for Auth and AI endpoints.
 - [x] **Assessment 07 — Asynchronous Background Workers & Webhook Integrations:** Background job queue with retry & Dead-Letter Queue (DLQ), bulk email campaign dispatcher, and HMAC-SHA256 signed outbound/inbound webhooks with replay protection.
 - [x] **Assessment 08 — Full-Stack Frontend Integration:** Next.js AuthContext with role switcher, live integration with Express REST APIs & FastAPI Analytics service, `/analytics` forecasting dashboard, and `/workflows` campaign console.
+- [x] **Assessment 09 — RAG Knowledge Base, Deal Risk Scoring & AI Agentic Tool-Calling:** Playbook RAG retrieval with citations, explainable deal risk scoring (`GET /api/ai/deals/:id/risk`), and human-in-the-loop agentic tool execution (`POST /api/ai/agent`).
 
 ---
 
@@ -24,7 +25,7 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 ```text
 clientsphere-platform/
 ├── frontend/                 # Next.js 14 App Router UI (TypeScript + Tailwind CSS)
-├── backend/                  # Express REST APIs, RBAC, Workflows, Redis Cache, Workers & Tests
+├── backend/                  # Express REST APIs, RBAC, Workflows, Redis, Workers, RAG AI & Tests
 ├── analytics-service/        # Python FastAPI Pipeline Analytics, Forecasting & Pytest Suite
 ├── docs/                     # Assessment-specific design & architecture notes
 └── README.md
