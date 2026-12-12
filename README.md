@@ -2,11 +2,14 @@
 
 Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind CSS)**, **Node.js/Express**, **Python/FastAPI**, **PostgreSQL (Prisma)**, **Redis**, and **Docker**.
 
+**Live Repository:** [github.com/Arpita-pixel904/clientSphere-platform](https://github.com/Arpita-pixel904/clientSphere-platform)
+
 ---
 
 ## Completed Assessments Progress
 
 - [x] **Assessment 01 — CRM Domain Model & Core UI:** PostgreSQL/Prisma schema with many-to-many relationships (`Lead`, `Contact`, `Company`, `Opportunity`, `Activity`, `AuditLog`), Next.js CRM views, Pipeline Kanban board, Activity Timeline, and grounded AI CRM Assistant drawer.
+- [x] **Assessment 02 — CRM Backend APIs & LLM Orchestration:** Modular Express REST APIs with Zod validation, idempotent lead-to-deal conversion (`POST /api/leads/:id/convert`), audit logging, grounded LLM copilot with deterministic fallback, and Jest + Supertest test suite.
 
 ---
 
@@ -15,6 +18,6 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 ```text
 clientsphere-platform/
 ├── frontend/                 # Next.js 14 App Router UI (TypeScript + Tailwind CSS)
-├── backend/                  # Prisma Schema & Node.js/Express Core REST APIs
+├── backend/                  # Express REST APIs, Prisma Schema, AI Orchestrator & Jest Tests
 ├── docs/                     # Assessment-specific design & architecture notes
 └── README.md
