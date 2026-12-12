@@ -12,7 +12,10 @@ import activitiesRouter from "./routes/activities.js";
 import aiRouter from "./routes/ai.js";
 import workflowsRouter from "./routes/workflows.js";
 import { authenticate } from "./middleware/auth.js";
+import { cacheResponse, clearCacheOnMutation } from "./middleware/cacheMiddleware.js";
+import { aiRateLimiter, apiGeneralLimiter } from "./middleware/rateLimiter.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import { cacheMode } from "./config/redisClient.js";
 
 const app = express();
 
@@ -24,16 +27,28 @@ if (process.env.NODE_ENV !== "test") {
 }
 
 app.get("/health", (_req, res) => {
-  res.json({ status: "ok", service: "clientsphere-backend", timestamp: new Date().toISOString() });
+  res.json({
+    status: "ok",
+    service: "clientsphere-backend",
+    cacheBackend: cacheMode,
+    timestamp: new Date().toISOString(),
+  });
 });
 
+app.use("/api", apiGeneralLimiter);
 app.use("/api/auth", authRouter);
-app.use("/api/leads", authenticate, leadsRouter);
+app.use("/api/leads", authenticate, clearCacheOnMutation("cache:leads"), cacheResponse("cache:leads", 30), leadsRouter);
 app.use("/api/contacts", authenticate, contactsRouter);
 app.use("/api/companies", authenticate, companiesRouter);
-app.use("/api/opportunities", authenticate, opportunitiesRouter);
+app.use(
+  "/api/opportunities",
+  authenticate,
+  clearCacheOnMutation("cache:deals"),
+  cacheResponse("cache:deals", 30),
+  opportunitiesRouter
+);
 app.use("/api/activities", authenticate, activitiesRouter);
-app.use("/api/ai", authenticate, aiRouter);
+app.use("/api/ai", authenticate, aiRateLimiter, aiRouter);
 app.use("/api/workflows", authenticate, workflowsRouter);
 
 app.use(errorHandler);

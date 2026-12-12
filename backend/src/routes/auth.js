@@ -3,7 +3,8 @@ import bcrypt from "bcryptjs";
 import { v4 as uuidv4 } from "uuid";
 import { z } from "zod";
 import { store, logAudit } from "../store/crmStore.js";
-import { authenticate, signToken } from "../middleware/auth.js";
+import { authenticate, revokeToken, signToken } from "../middleware/auth.js";
+import { authRateLimiter } from "../middleware/rateLimiter.js";
 
 const router = Router();
 
@@ -22,7 +23,7 @@ const loginSchema = z.object({
   password: z.string().min(1),
 });
 
-router.post("/register", (req, res, next) => {
+router.post("/register", authRateLimiter, (req, res, next) => {
   try {
     const payload = registerSchema.parse(req.body);
     const exists = store.users.find((u) => u.email.toLowerCase() === payload.email.toLowerCase());
@@ -57,7 +58,7 @@ router.post("/register", (req, res, next) => {
   }
 });
 
-router.post("/login", (req, res, next) => {
+router.post("/login", authRateLimiter, (req, res, next) => {
   try {
     const { email, password } = loginSchema.parse(req.body);
     const user = store.users.find((u) => u.email.toLowerCase() === email.toLowerCase());
@@ -81,6 +82,12 @@ router.post("/login", (req, res, next) => {
   } catch (err) {
     next(err);
   }
+});
+
+router.post("/logout", authenticate, async (req, res) => {
+  await revokeToken(req.token);
+  logAudit({ entityType: "USER", entityId: req.user.id, action: "LOGGED_OUT", actorId: req.user.id });
+  res.json({ message: "Logged out successfully; token revoked." });
 });
 
 router.get("/me", authenticate, (req, res) => {

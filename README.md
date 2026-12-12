@@ -13,6 +13,7 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 - [x] **Assessment 03 — Authentication, RBAC & Team-Level Permissions:** JWT auth (`/api/auth/register`, `/api/auth/login`, `/api/auth/me`), bcrypt password hashing, 5-tier RBAC (`ADMIN`, `SALES_MANAGER`, `SALES_REP`, `MARKETING_USER`, `SUPPORT_USER`), team/owner record isolation, and RBAC test suite.
 - [x] **Assessment 04 — Sales Pipeline Analytics & Forecasting Service:** Python/FastAPI microservice computing stage conversion funnels, bottleneck detection, weighted/committed revenue forecasts, daily sales velocity, rep leaderboards, and Pytest suite.
 - [x] **Assessment 05 — Workflow Automation Engine & Event-Driven Rules:** Declarative rule evaluator (`LEAD_CREATED`, `LEAD_QUALIFIED`, `DEAL_STAGE_CHANGED`, `DEAL_WON`), automated task/notification actions, recursion depth & idempotency guards, and workflow tests.
+- [x] **Assessment 06 — Redis Caching, Token Denylist & Rate Limiting:** Redis cache-aside middleware with automatic invalidation and in-memory TTL fallback, JWT logout denylist (`POST /api/auth/logout`), and tiered rate limiters for Auth and AI endpoints.
 
 ---
 
@@ -21,7 +22,7 @@ Enterprise CRM platform built with **Next.js (App Router, TypeScript, Tailwind C
 ```text
 clientsphere-platform/
 ├── frontend/                 # Next.js 14 App Router UI (TypeScript + Tailwind CSS)
-├── backend/                  # Express REST APIs, RBAC, Workflow Engine, Prisma & Jest Tests
+├── backend/                  # Express REST APIs, RBAC, Workflows, Redis Cache & Jest Tests
 ├── analytics-service/        # Python FastAPI Pipeline Analytics, Forecasting & Pytest Suite
 ├── docs/                     # Assessment-specific design & architecture notes
 └── README.md
